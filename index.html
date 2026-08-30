@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Процесс производства коньяка — от лозы до бутылки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e0cfbc;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .article-banner {
+            max-width: 980px;
+            width: 100%;
+            background: #fffaf3;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8);
+            overflow: hidden;
+            border: 1px solid #e8d5bc;
+        }
+
+        .article-inner {
+            padding: 48px 52px;
+        }
+
+        .brand-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 2px solid #eedfc8;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand-icon {
+            font-size: 2.4rem;
+            filter: drop-shadow(2px 2px 6px rgba(0,0,0,0.1));
+        }
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            color: #2b291c;
+        }
+        .brand-name span {
+            color: #b47a41;
+        }
+        .expert-tag {
+            background: #e9d8c2;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #8b623b;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #2b2a1e;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        h1 a {
+            color: #b87a3a;
+            text-decoration: none;
+        }
+        h1 a:hover {
+            text-decoration: underline;
+        }
+        .lead {
+            font-size: 1rem;
+            color: #5c523b;
+            margin-bottom: 32px;
+            border-left: 3px solid #dfbc8c;
+            padding-left: 18px;
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        .author-section {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .avatar-box {
+            flex-shrink: 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .avatar-circle {
+            background: #ede0cf;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+            border: 2px solid #fff0e2;
+        }
+        .avatar-caption {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #a07d50;
+            margin-top: 0px;
+        }
+        .bio-text {
+            flex: 1;
+        }
+        .bio-text p {
+            margin-bottom: 18px;
+            line-height: 1.55;
+            color: #3c3726;
+            font-size: 0.95rem;
+        }
+
+        .full-article {
+            margin-top: 8px;
+        }
+        .full-article h2 {
+            font-size: 1.55rem;
+            margin: 28px 0 14px 0;
+            color: #2f2b1c;
+            font-weight: 600;
+            border-left: 4px solid #c1925c;
+            padding-left: 16px;
+        }
+        .full-article h3 {
+            font-size: 1.25rem;
+            margin: 22px 0 12px 0;
+            color: #9b6a3a;
+            font-weight: 600;
+        }
+        .full-article p {
+            margin-bottom: 18px;
+            line-height: 1.55;
+            color: #3f3a28;
+            font-size: 0.96rem;
+        }
+        .full-article ul, .full-article ol {
+            margin: 12px 0 20px 30px;
+            color: #3f3a28;
+        }
+        .full-article li {
+            margin: 6px 0;
+            line-height: 1.5;
+        }
+        .full-article a {
+            color: #b87a3a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #eedbbd;
+        }
+        .full-article a:hover {
+            border-bottom-color: #b87a3a;
+        }
+
+        .expert-cognacs {
+            background: #f6ede1;
+            border-radius: 28px;
+            padding: 22px 28px;
+            margin: 32px 0 28px;
+            border: 1px solid #ebd8be;
+        }
+        .expert-cognacs p {
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #b47a41;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+        .cognac-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .cognac-links a {
+            background: #ffffffdb;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5a3f22;
+            text-decoration: none;
+            border: 1px solid #e2cdad;
+            transition: all 0.2s;
+        }
+        .cognac-links a:hover {
+            background: #fff3e6;
+            border-color: #c19560;
+            color: #7b4f24;
+            transform: translateY(-1px);
+        }
+
+        .footer-note {
+            margin: 24px 0 32px 0;
+            padding: 16px 20px;
+            background: #fef7ef;
+            border-radius: 32px;
+            border: 1px solid #eedfc0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: #ab8a5e;
+        }
+        .footer-note span {
+            font-weight: 400;
+        }
+        .footer-note a {
+            color: #946e41;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+        }
+        .footer-note a:hover {
+            border-bottom-color: #b47a41;
+            text-decoration: none;
+        }
+
+        @media (max-width: 720px) {
+            .article-inner {
+                padding: 28px 22px;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .avatar-circle {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="article-banner">
+    <div class="article-inner">
+        <div class="brand-head">
+            <div class="brand-logo">
+                <span class="brand-icon">🍇🥃</span>
+                <div class="brand-name"><span>Коньячный гид</span></div>
+            </div>
+            <div class="expert-tag">производство</div>
+        </div>
+
+        <h1>Процесс производства коньяка</h1>
+        <div class="lead">Хороший коньяк нельзя сделать за неделю, за месяц и даже за один сезон. Технология производства коньяка растянута на годы: сначала вино должно перебродить, затем дважды пройти перегонку на заводе, а после — годами дожидаться своего часа в дубовой бочке. Ни один завод не умеет ускорить этот процесс без потери качества, и в этом главный парадокс напитка, который называют аристократом среди крепкого алкоголя.</div>
+
+        <div class="author-section">
+            <div class="avatar-box">
+                <div class="avatar-circle">🏺🔥</div>
+                <div class="avatar-caption">технология</div>
+            </div>
+            <div class="bio-text">
+                <p>Всё производство держится на трёх столпах: терруар, то есть земля и виноград, который на ней растёт; аламбик — традиционный медный аппарат, в котором делают дистилляцию; и время, которое превращает бесцветный спирт в напиток с ароматом ванили, сухофруктов и специй. Уберите любой из трёх элементов — и на заводе получится просто крепкий алкоголь, но не коньяк. Дальше — пошаговый разбор того, как именно устроен весь производственный путь, от лозы до бутылки на полке.</p>
+            </div>
+        </div>
+
+        <div class="full-article">
+            <h2>Этапы производства коньяка: от лозы до бутылки</h2>
+            <p>Первый шаг начинается на винограднике. Для коньяка используют исключительно белые сорта — Уни Блан, Коломбар и Фоль Бланш, — потому что именно они дают лёгкое кислое вино, идеальное сырьё для дальнейшей дистилляции. Красный виноград здесь не подойдёт: танины и насыщенный цвет только испортили бы будущий дистиллят. Собранный урожай отжимают на специальном прессе без винта — такая конструкция бережно давит ягоды, не раздавливая косточки и кожицу, которые могли бы дать горечь. Именно поэтому качество коньяка закладывается задолго до того, как виноматериал попадёт на завод, ещё в поле.</p>
+            <p>Дальше наступает ферментация — это первый по-настоящему технологический процесс во всей цепочке. Сок бродит около десяти дней при температуре 20–25 градусов, и на выходе получается сухое, довольно кислое вино крепостью всего 8–9%. Добавлять сахар для повышения градуса строго запрещено регламентом — весь будущий вкус коньяка должен родиться исключительно из винограда, без посторонней помощи и без вмешательства в естественный ход брожения.</p>
+            <ul>
+                <li>виноград: только белые сорта, отжим без винтового пресса</li>
+                <li>брожение: около 10 дней, вино получается сухим и кислым</li>
+                <li>крепость молодого вина: 8–9%, без добавления сахара</li>
+            </ul>
+
+            <h2>Как делают коньяк на заводе: двойная перегонка</h2>
+            <p>Готовое вино отправляют на перегонку, и здесь начинается самый узнаваемый этап всей технологии. На заводе используют аламбик шарантез — медный перегонный куб классической формы, который французы не меняли столетиями, потому что именно медь и характерная геометрия купола формируют будущий аромат напитка.</p>
+            <p>Первый перегон превращает вино в мутноватую жидкость крепостью около 28% — её называют «бруйи». Это ещё не спирт для коньяка, а лишь промежуточный продукт долгого процесса. Второй перегон куда тоньше: мастер дистилляции внимательно следит за тем, что выходит из аппарата, и делит дистиллят на три части. Первую, самую летучую и резкую, называют «головой» и безжалостно отбрасывают. Последнюю, «хвосты», тоже не используют для коньяка высшего качества. Остаётся только «сердце» — чистый, прозрачный спирт крепостью около 70%, ради которого весь завод и затевал эту сложную технологию.</p>
+            <ul>
+                <li>аппарат: аламбик шарантез, медный куб традиционной формы</li>
+                <li>первый перегон: получение «бруйи» крепостью около 28%</li>
+                <li>второй перегон: отбор «сердца», отсечение «головы» и «хвостов»</li>
+            </ul>
+
+            <h2>Выдержка и ассамбляж: технология рождения вкуса</h2>
+            <p>Именно на этом этапе бесцветный спирт становится коньяком. Его помещают в дубовые бочки из лимузенского или тронсейского леса — древесина отдаёт спирту танины, ваниль и лёгкую сладость, а с годами напиток темнеет и приобретает благородную глубину. Ни один завод не в силах ускорить эту часть технологии: время здесь работает само, без вмешательства человека, и в этом смысле производство коньяка ближе к земледелию, чем к промышленной химии.</p>
+            <p>Каждый год часть жидкости испаряется сквозь поры дерева — эту потерю виноделы поэтично называют «долей ангелов». Она забирает у бочки несколько процентов объёма ежегодно, зато уносит с собой самые резкие, нежелательные ноты и оставляет только гармоничный букет. Так природа сама достраивает то, что не под силу ни одной лаборатории.</p>
+            <p>Финальный и, пожалуй, самый творческий шаг всего процесса — ассамбляж. Мастер погреба смешивает спирты разных лет и разных участков земли, чтобы марка год за годом сохраняла узнаваемый, стабильный вкус, за который её ценят постоянные покупатели. Хороший купаж — это скорее композиторская работа, чем механическое смешивание на заводском конвейере, и именно она отличает по-настоящему солидный дом от массового изготовления дешёвого бренди.</p>
+            <ul>
+                <li>бочки: дуб из Лимузена или Тронсе, источник танинов и ванили</li>
+                <li>«доля ангелов»: естественное испарение спирта во время выдержки</li>
+                <li>ассамбляж: смешивание спиртов разных лет для стабильного вкуса марки</li>
+            </ul>
+
+            <h2>Современное производство: традиции и контроль качества</h2>
+            <p>Несмотря на то что базовая технология не менялась столетиями, современный завод обязательно дополняет ручной труд мастера лабораторным контролем. Хроматография и другие способы анализа позволяют делать точные замеры чистоты дистиллята и отслеживать, как спирт меняется на каждом году выдержки, не полагаясь только на органолептику мастера погреба.</p>
+            <p>Так производство превращается в баланс между ремеслом и наукой: одни решения на заводе по-прежнему принимает человек на слух, вкус и запах, а другие делает прибор, который не ошибается в цифрах. Российские производители перенимают эту французскую технологию изготовления коньяка, адаптируя её под собственный терруар, собственные сорта и собственные дубовые бочки.</p>
+            <p><a href="https://novokubanskoe.ru/" target="_blank" rel="noopener noreferrer"><strong>Коньячный дом «Кубань»</strong></a> — предприятие с виноградниками на левом берегу реки Кубани, где придерживаются классической французской технологии при поддержке главного технолога с многолетним стажем работы на заводе. Тем, кому интересно, как эти принципы устроены на практике, стоит заглянуть на сайт — там собран весь ассортимент, от молодых ординарных марок до по-настоящему возрастных купажей, над которыми мастера работали десятилетиями.</p>
+        </div>
+
+        <div class="footer-note">
+            <span>✧ Производство коньяка — ремесло, в котором время работает на качество</span>
+            <a href="https://novokubanskoe.ru/" target="_blank" rel="noopener noreferrer">Перейти к каталогу →</a>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
